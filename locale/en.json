@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Goal Watchdog",
-    "description": "Adds a Settings picker for Goal-bearing sessions. When a protected session stops before its Goal is complete, the watchdog calls goals.resume automatically; completed Goals and exhausted round budgets are left alone.",
+    "description": "Adds a Settings picker for Goal-bearing sessions (live and cold summaries) with per-session protection. When a protected session goes idle before its Goal is complete, the watchdog calls goals.resume with the latest CAS revision; completed, already-armed, missing Goals and exhausted round budgets are left alone. Event-driven, no polling, no prompt generation, no agent mutation tool.",
     "detail": "docs/DETAIL.md"
   }
 }
