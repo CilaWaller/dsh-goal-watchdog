@@ -1,6 +1,8 @@
 # dsh-goal-watchdog
 
-A DeepSeek Harness bundle that adds **Settings → Goal 自动续跑 / Goal Watchdog**. It lists Goal-bearing sessions (live and cold summaries) and lets you enable per-session protection. The choice is persisted in the active profile through `configEditor`.
+A DeepSeek Harness bundle that makes Goal-bearing sessions finish what they started: it adds **Settings → Goal 自动续跑 / Goal Watchdog**, lists Goal-bearing sessions (live and cold summaries), and lets you enable per-session protection. The choice is persisted in the active profile through `configEditor`.
+
+Why it is safe to leave on: it resumes with the latest Goal revision (CAS), never touches a completed, already-armed or budget-exhausted Goal, runs on Agent lifecycle events instead of polling, generates no prompts, and exposes no agent mutation tool.
 
 For a protected live Agent, an `agent/status` idle transition schedules one fresh `ctx.goals.resume(agent, { id, revision })` after 600 ms. The watchdog reads the latest Goal revision before resuming (CAS), so stale state does not overwrite a later pause/edit/complete.
 
